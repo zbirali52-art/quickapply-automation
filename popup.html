@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickApply</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon">⚡</div>
+        <div>
+          <div class="title">QuickApply</div>
+          <div class="subtitle">Smart Job Auto-Filler</div>
+        </div>
+      </div>
+      <span class="status-badge" id="page-status">Scanning...</span>
+    </header>
+
+    <!-- User Profile Strip -->
+    <div class="profile-strip" id="profile-strip">
+      <div class="user-avatar">ZA</div>
+      <div class="user-info">
+        <div class="user-name" id="user-name">Zabir Ali</div>
+        <div class="user-meta" id="user-meta">📞 7977231602 • zbir.ali.52@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- Detection Card -->
+    <div class="detection-card">
+      <div class="detection-header">
+        <span class="detection-icon">🎯</span>
+        <span class="detection-title" id="detection-count">Checking for form fields...</span>
+      </div>
+      <div class="field-preview-list" id="field-preview-list">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-autofill">
+        <span>🚀</span>
+        <span>Auto-Fill Page</span>
+      </button>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-highlight">
+          <span>👁️</span> Highlight
+        </button>
+        <button class="btn btn-secondary" id="btn-options">
+          <span>⚙️</span> Edit Profile
+        </button>
+      </div>
+    </div>
+
+    <!-- Status feedback -->
+    <div class="feedback-msg" id="feedback-msg"></div>
+  </div>
+
+  <script src="default-profile.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

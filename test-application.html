@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample ATS Job Application - Test Page</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e2e8f0;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .role-meta {
+      color: #64748b;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .form-section {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .form-section h3 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #334155;
+    }
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+    }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .radio-label {
+      font-weight: normal;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.submit-btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.submit-btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Customer Operations & Fraud Specialist</h1>
+    <div class="role-meta">FinTech Solutions Global • Full-time • Remote / Hyderabad</div>
+
+    <form id="job-app-form" onsubmit="event.preventDefault(); alert('Application submitted successfully!');">
+      <!-- Contact Info -->
+      <div class="form-section">
+        <h3>1. Contact Information</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="first_name">First Name</label>
+            <input type="text" id="first_name" name="first_name" required>
+          </div>
+          <div class="form-group">
+            <label for="last_name">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. 7977231602" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city">
+          </div>
+          <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state">
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Select Country</option>
+              <option value="India">India</option>
+              <option value="United States">United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Professional Links & Experience -->
+      <div class="form-section">
+        <h3>2. Experience & Links</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="linkedin_url">LinkedIn Profile URL</label>
+            <input type="text" id="linkedin_url" name="linkedin_url">
+          </div>
+          <div class="form-group">
+            <label for="current_employer">Current Company / Employer</label>
+            <input type="text" id="current_employer" name="current_employer">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="current_title">Current Job Title</label>
+            <input type="text" id="current_title" name="current_title">
+          </div>
+          <div class="form-group">
+            <label for="total_experience">Years of Experience</label>
+            <input type="text" id="total_experience" name="total_experience">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cover_letter">Professional Summary / Tell us about yourself</label>
+          <textarea id="cover_letter" name="cover_letter" rows="4"></textarea>
+        </div>
+      </div>
+
+      <!-- Eligibility Questions -->
+      <div class="form-section">
+        <h3>3. Work Eligibility & Availability</h3>
+        
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>Are you legally authorized to work in this location?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="work_auth" value="yes"> Yes
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="work_auth" value="no"> No
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label>Will you now or in the future require visa sponsorship?</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="sponsorship" value="yes"> Yes
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="sponsorship" value="no"> No
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="notice_period">Notice Period / Earliest Start Date</label>
+            <input type="text" id="notice_period" name="notice_period">
+          </div>
+          <div class="form-group">
+            <label for="expected_salary">Desired Salary / CTC</label>
+            <input type="text" id="expected_salary" name="expected_salary">
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Application</button>
+    </form>
+  </div>
+</body>
+</html>

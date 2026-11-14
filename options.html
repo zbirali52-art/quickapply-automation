@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickApply - Profile & Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">⚡</div>
+        <div>
+          <h2>QuickApply</h2>
+          <p>Profile Settings</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#personal" class="nav-item active">👤 Personal Info</a>
+        <a href="#address" class="nav-item">📍 Location & Address</a>
+        <a href="#experience" class="nav-item">💼 Work Experience</a>
+        <a href="#education" class="nav-item">🎓 Education</a>
+        <a href="#skills" class="nav-item">🛠️ Skills & Tools</a>
+        <a href="#preferences" class="nav-item">📋 Job Preferences</a>
+        <a href="#custom-qa" class="nav-item">💬 Custom Q&A</a>
+        <a href="#backup" class="nav-item">💾 Backup & Sync</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-save" id="btn-save-sidebar">💾 Save All Changes</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="header-user-name">Zabir Ali</h1>
+          <p class="subtitle">Customer Service, Fraud, & Operations Specialist • 📞 7977231602</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-reset-defaults">↺ Reset to Resume Defaults</button>
+          <button class="btn btn-primary" id="btn-save-top">💾 Save Changes</button>
+        </div>
+      </header>
+
+      <div id="save-notification" class="notification">Changes saved successfully!</div>
+
+      <form id="profile-form">
+        <!-- 1. Personal Info -->
+        <section id="personal" class="card">
+          <div class="card-header">
+            <h3>👤 Personal & Contact Information</h3>
+            <p>Used to auto-fill primary application contact fields</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="personal-firstName" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="personal-lastName" required>
+            </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="personal-fullName" required>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="personal-email" required>
+            </div>
+            <div class="form-group">
+              <label>Primary Phone Number (7977231602)</label>
+              <input type="tel" id="personal-phone" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Country Code</label>
+              <input type="text" id="personal-phoneCountryCode" placeholder="+91">
+            </div>
+            <div class="form-group span-2">
+              <label>Professional Headline</label>
+              <input type="text" id="personal-headline">
+            </div>
+            <div class="form-group span-2">
+              <label>Professional Summary</label>
+              <textarea id="personal-summary" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Total Experience (Years)</label>
+              <input type="text" id="personal-yearsOfExperience">
+            </div>
+            <div class="form-group">
+              <label>Current Role</label>
+              <input type="text" id="personal-currentRole">
+            </div>
+            <div class="form-group">
+              <label>Current Employer</label>
+              <input type="text" id="personal-currentCompany">
+            </div>
+            <div class="form-group">
+              <label>LinkedIn URL</label>
+              <input type="url" id="personal-linkedinUrl">
+            </div>
+            <div class="form-group">
+              <label>GitHub URL (Optional)</label>
+              <input type="url" id="personal-githubUrl">
+            </div>
+            <div class="form-group">
+              <label>Portfolio / Website (Optional)</label>
+              <input type="url" id="personal-portfolioUrl">
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Address & Location -->
+        <section id="address" class="card">
+          <div class="card-header">
+            <h3>📍 Location & Address</h3>
+            <p>Used for location matching and address fields</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group span-2">
+              <label>Street Address / Area</label>
+              <input type="text" id="address-street">
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" id="address-city">
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" id="address-state">
+            </div>
+            <div class="form-group">
+              <label>Postal / PIN Code</label>
+              <input type="text" id="address-zip">
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" id="address-country">
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Work Experience -->
+        <section id="experience" class="card">
+          <div class="card-header flex-between">
+            <div>
+              <h3>💼 Work Experience</h3>
+              <p>Roles and accomplishments from your resume</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-add-experience">+ Add Role</button>
+          </div>
+          <div id="experience-list" class="repeater-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- 4. Education -->
+        <section id="education" class="card">
+          <div class="card-header flex-between">
+            <div>
+              <h3>🎓 Education & Qualifications</h3>
+              <p>Degrees, universities, and certificates</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-add-education">+ Add Education</button>
+          </div>
+          <div id="education-list" class="repeater-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- 5. Skills & Tools -->
+        <section id="skills" class="card">
+          <div class="card-header">
+            <h3>🛠️ Skills & Competencies</h3>
+            <p>Comma-separated list or keyword tags</p>
+          </div>
+          <div class="form-group">
+            <label>Skills & Tools (Comma separated)</label>
+            <textarea id="skills-textarea" rows="4"></textarea>
+          </div>
+          <div id="skills-tags" class="tags-container"></div>
+        </section>
+
+        <!-- 6. Preferences & Questions -->
+        <section id="preferences" class="card">
+          <div class="card-header">
+            <h3>📋 Work Preferences & Standard ATS Questions</h3>
+            <p>Answers to common questions asked by recruiters and ATS</p>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Authorized to work in your country?</label>
+              <select id="pref-workAuth">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Require Visa Sponsorship?</label>
+              <select id="pref-sponsorship">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Willing to Relocate?</label>
+              <select id="pref-relocate">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Notice Period</label>
+              <input type="text" id="pref-noticePeriod" placeholder="Immediate / 15 Days">
+            </div>
+            <div class="form-group">
+              <label>Desired Job Type</label>
+              <input type="text" id="pref-jobType" placeholder="Full-time">
+            </div>
+            <div class="form-group">
+              <label>Workplace Preference</label>
+              <input type="text" id="pref-workplaceType" placeholder="Remote / Hybrid / On-site">
+            </div>
+            <div class="form-group">
+              <label>Desired Salary / CTC</label>
+              <input type="text" id="pref-desiredSalary" placeholder="Competitive">
+            </div>
+            <div class="form-group">
+              <label>Shift Preference</label>
+              <input type="text" id="pref-shifts" placeholder="Flexible / Rotational Shifts">
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Custom Q&A -->
+        <section id="custom-qa" class="card">
+          <div class="card-header flex-between">
+            <div>
+              <h3>💬 Custom ATS Questions & Answers</h3>
+              <p>Special questions like "Why do you want to work here?", etc.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-add-qa">+ Add Question</button>
+          </div>
+          <div id="qa-list" class="repeater-list">
+            <!-- Populated dynamically -->
+          </div>
+        </section>
+
+        <!-- 8. Backup & Sync -->
+        <section id="backup" class="card">
+          <div class="card-header">
+            <h3>💾 Profile Backup & Export</h3>
+            <p>Export your profile to JSON for safe-keeping or import it on another computer</p>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-secondary" id="btn-export-json">📥 Export Profile (JSON)</button>
+            <label class="btn btn-secondary upload-btn">
+              📤 Import Profile (JSON)
+              <input type="file" id="file-import-json" accept=".json" style="display: none;">
+            </label>
+          </div>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <script src="default-profile.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
